@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>拜访记录</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="phone-shell">
+    <section class="login-view" id="loginView">
+      <div class="login-hero">
+        <div class="app-mark">V</div>
+        <h1>拜访记录</h1>
+        <p>微信手机端填写，按代表账号显示负责区域和医院。</p>
+      </div>
+
+      <form class="login-card" id="loginForm">
+        <label>
+          <span>账号</span>
+          <input id="username" autocomplete="username" placeholder="例如 zhangchen" required>
+        </label>
+        <label>
+          <span>密码</span>
+          <input id="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+        </label>
+        <button class="primary-btn" type="submit">登录</button>
+        <div class="demo-users">
+          <strong>测试账号</strong>
+          <span>代表：zhangchen / lina / wanghao，密码 123456</span>
+          <span>管理员：admin，密码 admin123</span>
+        </div>
+      </form>
+    </section>
+
+    <section class="app-view" id="appView" hidden>
+      <header class="mobile-header">
+        <div>
+          <span class="eyebrow" id="userRole">代表</span>
+          <h1 id="userName">拜访记录</h1>
+          <p id="userTitle"></p>
+        </div>
+        <button class="icon-btn" id="logoutBtn" type="button" aria-label="退出登录">退出</button>
+      </header>
+
+      <nav class="tabs" id="tabs">
+        <button class="active" data-tab="form" type="button">填写</button>
+        <button data-tab="records" type="button">记录</button>
+      </nav>
+
+      <main>
+        <form class="visit-form" id="visitForm" data-page="form">
+          <section class="form-block">
+            <h2>基础信息</h2>
+            <label>
+              <span>拜访日期</span>
+              <input id="visitDate" type="date" required>
+            </label>
+            <label>
+              <span>省份</span>
+              <select id="province" required></select>
+            </label>
+            <label>
+              <span>城市</span>
+              <select id="city" required></select>
+            </label>
+            <label>
+              <span>医院</span>
+              <select id="hospital" required></select>
+            </label>
+            <label>
+              <span>拜访对象姓名</span>
+              <input id="customerName" placeholder="请输入客户姓名" required>
+            </label>
+          </section>
+
+          <section class="form-block">
+            <h2>拜访内容类型</h2>
+            <div class="segmented" role="radiogroup" aria-label="拜访内容类型">
+              <label>
+                <input type="radio" name="visitPath" value="keyMessage" checked>
+                <span>传递关键信息</span>
+              </label>
+              <label>
+                <input type="radio" name="visitPath" value="treatmentNeed">
+                <span>讨论治疗需求</span>
+              </label>
+            </div>
+
+            <div class="path-panel" id="keyPanel">
+              <label>
+                <span>疾病领域</span>
+                <select id="keyDiseaseArea"></select>
+              </label>
+              <label>
+                <span>适应症</span>
+                <select id="indication"></select>
+              </label>
+              <label>
+                <span>传递的关键信息</span>
+                <textarea id="keyMessage" placeholder="记录本次传递给客户的核心信息"></textarea>
+              </label>
+            </div>
+
+            <div class="path-panel" id="needPanel" hidden>
+              <label>
+                <span>疾病领域</span>
+                <select id="needDiseaseArea"></select>
+              </label>
+              <label>
+                <span>具体疾病类型</span>
+                <select id="diseaseType"></select>
+              </label>
+              <label>
+                <span>疾病阶段</span>
+                <select id="diseaseStage"></select>
+              </label>
+              <label>
+                <span>具体痛点</span>
+                <textarea id="painPoint" placeholder="记录客户提到的治疗需求、困难或未满足需求"></textarea>
+              </label>
+            </div>
+          </section>
+
+          <button class="sticky-submit primary-btn" type="submit">提交拜访记录</button>
+        </form>
+
+        <section class="records-page" id="recordsPage" data-page="records" hidden>
+          <div class="record-actions">
+            <button class="secondary-btn" id="refreshBtn" type="button">刷新</button>
+            <a class="secondary-btn" href="/api/export">导出 CSV</a>
+          </div>
+          <div class="record-list" id="recordList"></div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
